@@ -139,7 +139,7 @@
       "return_with_leftover_noise": "enable",
       "sampler_name": "euler",
       "scheduler": "simple",
-      "start_at_step": 2,
+      "start_at_step": 3,
       "steps": 8
     }
   },

@@ -9,7 +9,7 @@
   "106": {
     "class_type": "LoadImage",
     "inputs": {
-      "image": "ChatGPT Image 2026年7月31日 07_00_32.png",
+      "image": "input.png",
       "upload": "image"
     },
     "is_changed": [

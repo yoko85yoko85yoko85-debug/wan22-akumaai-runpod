@@ -279,15 +279,15 @@
       },
       "widgets_values": [
         "enable",
-        1.0,
-        "fixed",
-        1,
         321652652,
-        "enable",
+        "fixed",
+        4,
+        1.0,
         "euler",
         "simple",
         0,
-        4
+        1,
+        "enable"
       ]
     },
     {
@@ -341,15 +341,15 @@
       },
       "widgets_values": [
         "disable",
-        1.0,
-        "fixed",
-        10000,
         321652652,
-        "disable",
+        "fixed",
+        4,
+        1.0,
         "euler",
         "simple",
         1,
-        4
+        10000,
+        "disable"
       ]
     },
     {
@@ -416,8 +416,8 @@
       },
       "widgets_values": [
         "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
-        "default",
-        "wan"
+        "wan",
+        "default"
       ]
     },
     {
@@ -445,18 +445,18 @@
       "properties": {
         "Node name for S&R": "VHS_VideoCombine"
       },
-      "widgets_values": [
-        14,
-        "video/akumaai_i2v",
-        "video/h264-mp4",
-        10.0,
-        0,
-        false,
-        "yuv420p",
-        true,
-        true,
-        false
-      ]
+      "widgets_values": {
+        "frame_rate": 10.0,
+        "loop_count": 0,
+        "filename_prefix": "video/akumaai_i2v",
+        "format": "video/h264-mp4",
+        "pingpong": false,
+        "save_output": true,
+        "pix_fmt": "yuv420p",
+        "crf": 14,
+        "save_metadata": true,
+        "trim_to_audio": false
+      }
     },
     {
       "id": 103,
@@ -527,7 +527,7 @@
         "Node name for S&R": "LoadImage"
       },
       "widgets_values": [
-        "ChatGPT Image 2026年7月31日 07_00_32.png",
+        "input.png",
         "image"
       ]
     },
@@ -604,10 +604,10 @@
         "Node name for S&R": "WanImageToVideo"
       },
       "widgets_values": [
-        1,
+        720,
         400,
         53,
-        720
+        1
       ]
     },
     {

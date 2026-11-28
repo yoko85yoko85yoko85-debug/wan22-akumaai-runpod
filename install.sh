@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
-# Wan 2.2 Akumaai I2V + V2V undress kit, v2.
+# Wan 2.2 Akumaai I2V + V2V undress kit, v3.
+# v3 adds: MP-sized I2V workflow (161f/24fps default), restart script for the
+# RunPod 8188 auth-proxy conflict, and the iGoon Front Doggystyle LOW fix
+# (HF URL now has _I2V_; Front symlinks point at the downloaded filenames).
 # I2V: rebuilds the setup found in the 4 videos shared 2026-11-27
 # (base wan22EnhancedNSFWSVICamera_nsfwFASTMOVEV2FP8H/L, 720x400, 53 frames,
 # 10fps, steps 4, CFG 1.0, euler/simple, shift 2.0, seed 321652652).
@@ -115,7 +118,7 @@ dl "https://huggingface.co/kyledam/wan_lora/resolve/main/iGoon%20-%20Blink_Back_
 dl "https://huggingface.co/kyledam/wan_lora/resolve/main/iGoon%20-%20Blink_Facial_I2V_HIGH.safetensors" "$COMFY/models/loras/iGoon - Blink_Facial_I2V_HIGH.safetensors" 100000000
 dl "https://huggingface.co/kyledam/wan_lora/resolve/main/iGoon%20-%20Blink_Facial_I2V_LOW.safetensors" "$COMFY/models/loras/iGoon - Blink_Facial_I2V_LOW.safetensors" 100000000
 dl "https://huggingface.co/kyledam/wan_lora/resolve/main/iGoon%20-%20Blink_Front_Doggystyle_I2V_HIGH.safetensors" "$COMFY/models/loras/iGoon - Blink_Front_Doggystyle_HIGH.safetensors" 100000000
-dl "https://huggingface.co/kyledam/wan_lora/resolve/main/iGoon%20-%20Blink_Front_Doggystyle_LOW.safetensors" "$COMFY/models/loras/iGoon - Blink_Front_Doggystyle_LOW.safetensors" 100000000
+dl "https://huggingface.co/kyledam/wan_lora/resolve/main/iGoon%20-%20Blink_Front_Doggystyle_I2V_LOW.safetensors" "$COMFY/models/loras/iGoon - Blink_Front_Doggystyle_LOW.safetensors" 100000000
 dl "https://huggingface.co/kyledam/wan_lora/resolve/main/iGoon%20-%20Blink_Handjob_I2V_HIGH.safetensors" "$COMFY/models/loras/iGoon - Blink_Handjob_I2V_HIGH.safetensors" 100000000
 dl "https://huggingface.co/kyledam/wan_lora/resolve/main/iGoon%20-%20Blink_Handjob_I2V_LOW.safetensors" "$COMFY/models/loras/iGoon - Blink_Handjob_I2V_LOW.safetensors" 100000000
 dl "https://huggingface.co/kyledam/wan_lora/resolve/main/iGoon_Blink_Missionary_I2V_HIGH%20v2.safetensors" "$COMFY/models/loras/iGoon_Blink_Missionary_I2V_HIGH v2.safetensors" 100000000
@@ -130,8 +133,9 @@ cd "$COMFY/models/loras"
 for pair in \
   "iGoon - Blink_Facial_I2V_HIGH.safetensors|iGoon%20-%20Blink_Facial_I2V_HIGH.safetensors" \
   "iGoon - Blink_Facial_I2V_LOW.safetensors|iGoon%20-%20Blink_Facial_I2V_LOW.safetensors" \
-  "iGoon - Blink_Front_Doggystyle_I2V_HIGH.safetensors|iGoon%20-%20Blink_Front_Doggystyle_I2V_HIGH.safetensors" \
-  "iGoon - Blink_Front_Doggystyle_I2V_LOW.safetensors|iGoon%20-%20Blink_Front_Doggystyle_I2V_LOW.safetensors" \
+  "iGoon - Blink_Front_Doggystyle_HIGH.safetensors|iGoon%20-%20Blink_Front_Doggystyle_I2V_HIGH.safetensors" \
+  "iGoon - Blink_Front_Doggystyle_LOW.safetensors|iGoon%20-%20Blink_Front_Doggystyle_I2V_LOW.safetensors" \
+  "Blink_Squatting_Cowgirl_Position_I2V_LOW.safetensors|iGoon%20-%20Blink_Squatting_Cowgirl_Position_I2V_LOW.safetensors" \
   "iGoon - Blink_Handjob_I2V_HIGH.safetensors|iGoon%20-%20Blink_Handjob_I2V_HIGH.safetensors" \
   "iGoon - Blink_Handjob_I2V_LOW.safetensors|iGoon%20-%20Blink_Handjob_I2V_LOW.safetensors" \
   "iGOON_Blink_Blowjob_I2V_HIGH(1).safetensors|iGOON_Blink_Blowjob_I2V_HIGH%281%29.safetensors" \
@@ -144,6 +148,12 @@ cd - >/dev/null
 # --- Workflows (I2V + V2V), fetched from the same repo ---
 dl "$REPO_RAW/Wan22-Akumaai-I2V.json" "$COMFY/user/default/workflows/Wan22-Akumaai-I2V.json" 1000
 dl "$REPO_RAW/Wan22-Akumaai-I2V-API.json" "$WAN22_DIR/Wan22-Akumaai-I2V-API.json" 1000
+# --- MP-sized I2V (new in v3): size in megapixels, aspect from the start image ---
+dl "$REPO_RAW/Wan22-Akumaai-I2V-MP.json" "$COMFY/user/default/workflows/Wan22-Akumaai-I2V-MP.json" 1000
+dl "$REPO_RAW/Wan22-Akumaai-I2V-MP-API.json" "$WAN22_DIR/Wan22-Akumaai-I2V-MP-API.json" 1000
+# --- Restart script (new in v3): Pod restart brings back the template proxy on 8188 ---
+dl "$REPO_RAW/restart-wan22-8188.sh" "$WAN22_DIR/restart-wan22-8188.sh" 100
+chmod +x "$WAN22_DIR/restart-wan22-8188.sh"
 dl "$REPO_RAW/Wan22-V2V-Undress.json" "$COMFY/user/default/workflows/Wan22-V2V-Undress.json" 1000
 dl "$REPO_RAW/Wan22-V2V-Undress-API.json" "$WAN22_DIR/Wan22-V2V-Undress-API.json" 1000
 "$PYTHON" - <<'MAKE_EXAMPLE'
@@ -165,6 +175,18 @@ cat > "$WAN22_DIR/README.md" <<'WAN22_README'
 Source: the 4 videos shared 2026-11-27, ComfyUI metadata read with ffprobe.
 720x400, 53 frames, 10fps, steps 4, CFG 1.0, euler/simple, shift 2.0, seed 321652652.
 Workflow: Wan22-Akumaai-I2V.json. Start image: ComfyUI/input/input.png.
+
+## I2V-MP (new in v3, tested on Pod 2026-11-28)
+Same I2V, but size is set in megapixels like 10Eros: ImageScaleToTotalPixels
+(megapixels, default 0.4, 16px steps) scales the start image, aspect preserved.
+Defaults: 161 frames, 24fps = 6.7s. A fresh 161-frame run takes ~5-6 min
+(samplers ~3.5 min + VAE decode). For the original AKUMA speed/feel use
+53 frames at 10fps (5.3s). MP size table is in a Note node in the workflow.
+Workflow: Wan22-Akumaai-I2V-MP.json.
+
+## Restart after a Pod reboot
+The RunPod template owns port 8188 with an auth proxy + restart loop.
+After a reboot run: bash /opt/wan22-akumaai/restart-wan22-8188.sh
 
 ## V2V undress
 Upload a source video, remove the clothes, keep motion and audio.
@@ -203,7 +225,7 @@ def main():
     env2=os.environ.copy();env2.update({"HF_HOME":str(a.root/'cache/hf'),"PYTHONUNBUFFERED":"1"})
     log=a.root/'comfyui.log'
     with log.open('ab',buffering=0) as f:
-        proc=subprocess.Popen([str(a.root/'venv/bin/python'),str(a.root/'ComfyUI/main.py'),'--listen','0.0.0.0','--port',str(a.port),'--disable-auto-launch'],cwd=a.root/'ComfyUI',env=env2,stdout=f,stderr=subprocess.STDOUT,start_new_session=True)
+        proc=subprocess.Popen([str(a.root/'venv/bin/python'),str(a.root/'ComfyUI/main.py'),'--listen','0.0.0.0','--port',str(a.port),'--disable-auto-launch', '--enable-cors-header'],cwd=a.root/'ComfyUI',env=env2,stdout=f,stderr=subprocess.STDOUT,start_new_session=True)
     (a.root/'comfyui.pid').write_text(str(proc.pid))
     for _ in range(180):
         if proc.poll() is not None: raise SystemExit(f'ComfyUI exited. See {log}')
@@ -223,7 +245,7 @@ if [[ "$WAN22_NO_START" != 1 ]]; then
 else
   echo "Install complete. To start ComfyUI: bash $WAN22_DIR/start-comfyui.sh"
 fi
-printf '\nOpen the Pod HTTP service on port %s. Workflows: Wan22-Akumaai-I2V.json and Wan22-V2V-Undress.json.\n' "$WAN22_PORT"
+printf '\nOpen the Pod HTTP service on port %s. Workflows: Wan22-Akumaai-I2V.json, Wan22-Akumaai-I2V-MP.json and Wan22-V2V-Undress.json.\n' "$WAN22_PORT"
 echo 'Total download ~39 GB (base 2x 13.3 GiB + text encoder ~6.7 GB + LoRAs ~4.2 GB + VAE/CLIP-Vision ~1.4 GB).'
 echo 'I2V start image: replace '"$WAN22_DIR/ComfyUI/input/input.png"' with your own image first.'
 echo 'V2V source video: put your video at '"$WAN22_DIR/ComfyUI/input/input.mp4"' (105 frames max, 720x480, 20fps).'
