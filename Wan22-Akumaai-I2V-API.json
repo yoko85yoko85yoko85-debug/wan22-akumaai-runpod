@@ -1,0 +1,399 @@
+{
+  "103": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "wan22EnhancedNSFWSVICamera_nsfwFASTMOVEV2FP8L.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "106": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "ChatGPT Image 2026年7月31日 07_00_32.png",
+      "upload": "image"
+    },
+    "is_changed": [
+      "11e7e02e6d83eb367d1727c7ad6fab567c58c0f861f14a40db3647e287621a01"
+    ]
+  },
+  "107": {
+    "class_type": "WanImageToVideo",
+    "inputs": {
+      "batch_size": 1,
+      "clip_vision_output": [
+        "109",
+        0
+      ],
+      "height": 400,
+      "length": 53,
+      "negative": [
+        "7",
+        0
+      ],
+      "positive": [
+        "6",
+        0
+      ],
+      "start_image": [
+        "106",
+        0
+      ],
+      "vae": [
+        "39",
+        0
+      ],
+      "width": 720
+    }
+  },
+  "108": {
+    "class_type": "CLIPVisionLoader",
+    "inputs": {
+      "clip_name": "clip-vision_vit-h.safetensors"
+    }
+  },
+  "109": {
+    "class_type": "CLIPVisionEncode",
+    "inputs": {
+      "clip_vision": [
+        "108",
+        0
+      ],
+      "crop": "none",
+      "image": [
+        "106",
+        0
+      ]
+    }
+  },
+  "110": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "iGoon - Blink_Back_Doggystyle_HIGH.safetensors",
+      "model": [
+        "77",
+        0
+      ],
+      "strength_model": 0.1
+    }
+  },
+  "111": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "iGoon%20-%20Blink_Facial_I2V_HIGH.safetensors",
+      "model": [
+        "110",
+        0
+      ],
+      "strength_model": 0.1
+    }
+  },
+  "112": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "iGoon%20-%20Blink_Front_Doggystyle_I2V_HIGH.safetensors",
+      "model": [
+        "111",
+        0
+      ],
+      "strength_model": 0.1
+    }
+  },
+  "113": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "iGoon%20-%20Blink_Handjob_I2V_HIGH.safetensors",
+      "model": [
+        "112",
+        0
+      ],
+      "strength_model": 0.1
+    }
+  },
+  "114": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "iGOON_Blink_Blowjob_I2V_HIGH%281%29.safetensors",
+      "model": [
+        "113",
+        0
+      ],
+      "strength_model": 0.1
+    }
+  },
+  "115": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "iGoon_Blink_Missionary_I2V_HIGH%20v2.safetensors",
+      "model": [
+        "114",
+        0
+      ],
+      "strength_model": 0.1
+    }
+  },
+  "116": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "Blink_Squatting_Cowgirl_Position_I2V_HIGH.safetensors",
+      "model": [
+        "115",
+        0
+      ],
+      "strength_model": 0.1
+    }
+  },
+  "117": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "sid3l3g_transition_v2.0_H.safetensors",
+      "model": [
+        "116",
+        0
+      ],
+      "strength_model": 0.1
+    }
+  },
+  "118": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "iGoon - Blink_Back_Doggystyle_LOW.safetensors",
+      "model": [
+        "103",
+        0
+      ],
+      "strength_model": 0.1
+    }
+  },
+  "119": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "iGoon%20-%20Blink_Facial_I2V_LOW.safetensors",
+      "model": [
+        "118",
+        0
+      ],
+      "strength_model": 0.1
+    }
+  },
+  "120": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "iGoon%20-%20Blink_Front_Doggystyle_I2V_LOW.safetensors",
+      "model": [
+        "119",
+        0
+      ],
+      "strength_model": 0.1
+    }
+  },
+  "121": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "iGoon%20-%20Blink_Handjob_I2V_LOW.safetensors",
+      "model": [
+        "120",
+        0
+      ],
+      "strength_model": 0.1
+    }
+  },
+  "122": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "iGOON_Blink_Blowjob_I2V_LOW%281%29.safetensors",
+      "model": [
+        "121",
+        0
+      ],
+      "strength_model": 0.1
+    }
+  },
+  "123": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "iGoon%20-%20Blink_Missionary_I2V_LOW%20v2.safetensors",
+      "model": [
+        "122",
+        0
+      ],
+      "strength_model": 0.1
+    }
+  },
+  "124": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "iGoon%20-%20Blink_Squatting_Cowgirl_Position_I2V_LOW.safetensors",
+      "model": [
+        "123",
+        0
+      ],
+      "strength_model": 0.1
+    }
+  },
+  "125": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "lora_name": "sid3l3g_transition_v2.0_L.safetensors",
+      "model": [
+        "124",
+        0
+      ],
+      "strength_model": 0.1
+    }
+  },
+  "39": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "wan_2.1_vae.safetensors"
+    }
+  },
+  "54": {
+    "class_type": "ModelSamplingSD3",
+    "inputs": {
+      "model": [
+        "117",
+        0
+      ],
+      "shift": 2.0
+    }
+  },
+  "55": {
+    "class_type": "ModelSamplingSD3",
+    "inputs": {
+      "model": [
+        "125",
+        0
+      ],
+      "shift": 2.0
+    }
+  },
+  "57": {
+    "class_type": "KSamplerAdvanced",
+    "inputs": {
+      "add_noise": "enable",
+      "cfg": 1.0,
+      "control_after_generate": "fixed",
+      "end_at_step": 1,
+      "latent_image": [
+        "107",
+        2
+      ],
+      "model": [
+        "54",
+        0
+      ],
+      "negative": [
+        "107",
+        1
+      ],
+      "noise_seed": 321652652,
+      "positive": [
+        "107",
+        0
+      ],
+      "return_with_leftover_noise": "enable",
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "start_at_step": 0,
+      "steps": 4
+    }
+  },
+  "58": {
+    "class_type": "KSamplerAdvanced",
+    "inputs": {
+      "add_noise": "disable",
+      "cfg": 1.0,
+      "control_after_generate": "fixed",
+      "end_at_step": 10000,
+      "latent_image": [
+        "57",
+        0
+      ],
+      "model": [
+        "55",
+        0
+      ],
+      "negative": [
+        "107",
+        1
+      ],
+      "noise_seed": 321652652,
+      "positive": [
+        "107",
+        0
+      ],
+      "return_with_leftover_noise": "disable",
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "start_at_step": 1,
+      "steps": 4
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "97",
+        0
+      ],
+      "text": "The woman opened her mouth wide and stuck out her tongue, revealing the inside of her mouth and her uvula.\nSemen is ejaculated from a penis directly onto the face of a woman who has her mouth wide open and her tongue sticking out.\nShe performs fellatio on the penis."
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "97",
+        0
+      ],
+      "text": ""
+    }
+  },
+  "77": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "wan22EnhancedNSFWSVICamera_nsfwFASTMOVEV2FP8H.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "58",
+        0
+      ],
+      "vae": [
+        "39",
+        0
+      ]
+    }
+  },
+  "97": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "device": "default",
+      "type": "wan"
+    }
+  },
+  "99": {
+    "class_type": "VHS_VideoCombine",
+    "inputs": {
+      "crf": 14,
+      "filename_prefix": "video/akumaai_i2v",
+      "format": "video/h264-mp4",
+      "frame_rate": 10.0,
+      "images": [
+        "8",
+        0
+      ],
+      "loop_count": 0,
+      "pingpong": false,
+      "pix_fmt": "yuv420p",
+      "save_metadata": true,
+      "save_output": true,
+      "trim_to_audio": false
+    }
+  }
+}
