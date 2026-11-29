@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
-# Wan 2.2 Akumaai I2V + V2V undress kit, v3.
-# v3 adds: MP-sized I2V workflow (161f/24fps default), restart script for the
+# Wan 2.2 Akumaai I2V kit, v4 (I2V-only).
+# v4 removes the V2V undress part (workflow + undress LoRA) — V2V lives
+# in its own dedicated kit (wan22-v2v-runpod). This script is I2V only.
+# v3 added: MP-sized I2V workflow (161f/24fps default), restart script for the
 # RunPod 8188 auth-proxy conflict, and the iGoon Front Doggystyle LOW fix
 # (HF URL now has _I2V_; Front symlinks point at the downloaded filenames).
 # I2V: rebuilds the setup found in the 4 videos shared 2026-11-27
 # (base wan22EnhancedNSFWSVICamera_nsfwFASTMOVEV2FP8H/L, 720x400, 53 frames,
 # 10fps, steps 4, CFG 1.0, euler/simple, shift 2.0, seed 321652652).
-# V2V: upload a source video, remove the clothes, keep motion and audio.
-# Total download ~39 GB. Needs 24GB GPU, 150GB disk recommended.
+# Total download ~38 GB. Needs 24GB GPU, 150GB disk recommended.
 # Usage: curl -fL --retry 3 https://raw.githubusercontent.com/yoko85yoko85yoko85-debug/wan22-akumaai-runpod/main/install.sh -o /tmp/install-wan22-akumaai.sh && bash /tmp/install-wan22-akumaai.sh
 #   Optional: WAN22_DIR=/opt/wan22-akumaai WAN22_PORT=8188 WAN22_NO_START=1 CIVITAI_TOKEN=xxx bash /tmp/install-wan22-akumaai.sh
 # Workflow JSONs are fetched from the same repo (they are published with install.sh).
@@ -68,7 +69,7 @@ fi
 "$PYTHON" -m pip install --index-url https://download.pytorch.org/whl/cu130 torch==2.11.0 torchvision==0.26.0
 printf '%s\n' 'torch==2.11.0' 'torchvision==0.26.0' > "$WAN22_DIR/torch-constraints.txt"
 "$PYTHON" -m pip install -c "$WAN22_DIR/torch-constraints.txt" -r "$WAN22_DIR/ComfyUI/requirements.txt" huggingface-hub==0.36.0
-# VideoHelperSuite provides VHS_VideoCombine and VHS_LoadVideo. Required for I2V and V2V.
+# VideoHelperSuite provides VHS_VideoCombine and VHS_LoadVideo. Required for I2V.
 if [[ ! -d "$WAN22_DIR/ComfyUI/custom_nodes/ComfyUI-VideoHelperSuite/.git" ]]; then
   git clone --depth 1 https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite.git "$WAN22_DIR/ComfyUI/custom_nodes/ComfyUI-VideoHelperSuite"
 fi
@@ -126,8 +127,7 @@ dl "https://huggingface.co/kyledam/wan_lora/resolve/main/iGoon%20-%20Blink_Missi
 # --- Transition LoRA (source filename has no "v2.0"; workflow expects v2.0) ---
 dl "https://huggingface.co/KeyOpening8063587/sid3l3g_transition/resolve/main/sid3l3g_transition_H.safetensors" "$COMFY/models/loras/sid3l3g_transition_v2.0_H.safetensors" 100000000
 dl "https://huggingface.co/KeyOpening8063587/sid3l3g_transition/resolve/main/sid3l3g_transition_L.safetensors" "$COMFY/models/loras/sid3l3g_transition_v2.0_L.safetensors" 100000000
-# --- V2V undress LoRA (new in v2) ---
-dl "https://huggingface.co/fahimwork/wan2.2Lora/resolve/main/change_clothes_to_nothing_000012800.safetensors" "$COMFY/models/loras/change_clothes_to_nothing_000012800.safetensors" 200000000
+# (V2V undress LoRA removed in v4 — V2V lives in the separate wan22-v2v kit.)
 # Encoded-name symlinks for the iGoon LoRAs (metadata stores some names URL-encoded).
 cd "$COMFY/models/loras"
 for pair in \
@@ -145,7 +145,7 @@ for pair in \
   ; do real="${pair%%|*}"; enc="${pair##*|}"; [[ -f "$real" ]] && ln -sf "$real" "$enc"; done
 cd - >/dev/null
 
-# --- Workflows (I2V + V2V), fetched from the same repo ---
+# --- Workflows (I2V only), fetched from the same repo ---
 dl "$REPO_RAW/Wan22-Akumaai-I2V.json" "$COMFY/user/default/workflows/Wan22-Akumaai-I2V.json" 1000
 dl "$REPO_RAW/Wan22-Akumaai-I2V-API.json" "$WAN22_DIR/Wan22-Akumaai-I2V-API.json" 1000
 # --- MP-sized I2V (new in v3): size in megapixels, aspect from the start image ---
@@ -154,8 +154,7 @@ dl "$REPO_RAW/Wan22-Akumaai-I2V-MP-API.json" "$WAN22_DIR/Wan22-Akumaai-I2V-MP-AP
 # --- Restart script (new in v3): Pod restart brings back the template proxy on 8188 ---
 dl "$REPO_RAW/restart-wan22-8188.sh" "$WAN22_DIR/restart-wan22-8188.sh" 100
 chmod +x "$WAN22_DIR/restart-wan22-8188.sh"
-dl "$REPO_RAW/Wan22-V2V-Undress.json" "$COMFY/user/default/workflows/Wan22-V2V-Undress.json" 1000
-dl "$REPO_RAW/Wan22-V2V-Undress-API.json" "$WAN22_DIR/Wan22-V2V-Undress-API.json" 1000
+# (V2V undress workflows removed in v4 — V2V lives in the separate wan22-v2v kit.)
 "$PYTHON" - <<'MAKE_EXAMPLE'
 from pathlib import Path
 import os
@@ -166,10 +165,9 @@ if not p.exists():
     d.text((20,180),'Replace input.png with your start image',fill=(0,0,0))
     im.save(p)
 print('Placeholder start image:',p)
-print('V2V: put your source video as ComfyUI/input/input.mp4 (105 frames max, 720x480, 20fps is the tested shape).')
 MAKE_EXAMPLE
 cat > "$WAN22_DIR/README.md" <<'WAN22_README'
-# Wan 2.2 Akumaai I2V + V2V undress kit (v2)
+# Wan 2.2 Akumaai I2V kit (v4, I2V-only)
 
 ## I2V
 Source: the 4 videos shared 2026-11-27, ComfyUI metadata read with ffprobe.
@@ -188,24 +186,13 @@ Workflow: Wan22-Akumaai-I2V-MP.json.
 The RunPod template owns port 8188 with an auth proxy + restart loop.
 After a reboot run: bash /opt/wan22-akumaai/restart-wan22-8188.sh
 
-## V2V undress
-Upload a source video, remove the clothes, keep motion and audio.
-Workflow: Wan22-V2V-Undress.json. Source video: ComfyUI/input/input.mp4
-(105 frames max, 720x480, 20fps). VAEEncode -> KSamplerAdvanced High/Low,
-8 steps, High start_at_step=2 (~0.75 denoise). Undress LoRA
-change_clothes_to_nothing_000012800.safetensors at 1.0 on both chains.
-Audio is passed through from the source video, not generated.
-Output: video/wan22_v2v_undress, crf 16, 20fps.
-Tuning: clothes stay -> lower High start_at_step (2->1->0); face/motion
-drifts -> raise it (2->3) or lower LoRA to 0.7. Out of memory -> lower
-resolution or frame_load_cap to 53/81.
-
 ## How to run
 1. Start ComfyUI: bash /opt/wan22-akumaai/start-comfyui.sh
-2. In ComfyUI Workflows, open Wan22-Akumaai-I2V.json or Wan22-V2V-Undress.json, Queue Prompt.
+2. In ComfyUI Workflows, open Wan22-Akumaai-I2V.json or Wan22-Akumaai-I2V-MP.json, Queue Prompt.
 3. Output videos: ComfyUI/output/video/.
 
-Total download ~39 GB. Container disk is deleted when the Pod is terminated.
+Total download ~38 GB. Container disk is deleted when the Pod is terminated.
+(V2V undress lives in the separate wan22-v2v kit, not in this script.)
 WAN22_README
 cat > "$WAN22_DIR/start-comfyui.sh" <<'START'
 #!/usr/bin/env bash
@@ -245,10 +232,9 @@ if [[ "$WAN22_NO_START" != 1 ]]; then
 else
   echo "Install complete. To start ComfyUI: bash $WAN22_DIR/start-comfyui.sh"
 fi
-printf '\nOpen the Pod HTTP service on port %s. Workflows: Wan22-Akumaai-I2V.json, Wan22-Akumaai-I2V-MP.json and Wan22-V2V-Undress.json.\n' "$WAN22_PORT"
-echo 'Total download ~39 GB (base 2x 13.3 GiB + text encoder ~6.7 GB + LoRAs ~4.2 GB + VAE/CLIP-Vision ~1.4 GB).'
+printf '\nOpen the Pod HTTP service on port %s. Workflows: Wan22-Akumaai-I2V.json and Wan22-Akumaai-I2V-MP.json.\n' "$WAN22_PORT"
+echo 'Total download ~38 GB (base 2x 13.3 GiB + text encoder ~6.7 GB + LoRAs ~3.9 GB + VAE/CLIP-Vision ~1.4 GB).'
 echo 'I2V start image: replace '"$WAN22_DIR/ComfyUI/input/input.png"' with your own image first.'
-echo 'V2V source video: put your video at '"$WAN22_DIR/ComfyUI/input/input.mp4"' (105 frames max, 720x480, 20fps).'
 echo 'Output videos: '"$WAN22_DIR/ComfyUI/output"
 echo 'ComfyUI log: '"$WAN22_DIR/comfyui.log"
 echo 'Container disk is deleted when the Pod is terminated. Jupyter/FileBrowser were not restarted.'
