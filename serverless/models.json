@@ -1,0 +1,130 @@
+{
+  "models": [
+    {
+      "filename": "Blink_Squatting_Cowgirl_Position_I2V_HIGH.safetensors",
+      "folder": "loras",
+      "url": "https://huggingface.co/kyledam/wan_lora/resolve/main/Blink_Squatting_Cowgirl_Position_I2V_HIGH.safetensors",
+      "min_bytes": 100000000
+    },
+    {
+      "filename": "clip-vision_vit-h.safetensors",
+      "folder": "clip_vision",
+      "url": "https://huggingface.co/Jeoasd12/clip-vision_vit-h/resolve/main/clip-vision_vit-h.safetensors",
+      "min_bytes": 500000000
+    },
+    {
+      "filename": "iGOON_Blink_Blowjob_I2V_HIGH%281%29.safetensors",
+      "folder": "loras",
+      "url": "https://huggingface.co/kyledam/wan_lora/resolve/main/iGOON_Blink_Blowjob_I2V_HIGH.safetensors",
+      "min_bytes": 100000000
+    },
+    {
+      "filename": "iGOON_Blink_Blowjob_I2V_LOW%281%29.safetensors",
+      "folder": "loras",
+      "url": "https://huggingface.co/kyledam/wan_lora/resolve/main/iGOON_Blink_Blowjob_I2V_LOW.safetensors",
+      "min_bytes": 100000000
+    },
+    {
+      "filename": "iGoon - Blink_Back_Doggystyle_HIGH.safetensors",
+      "folder": "loras",
+      "url": "https://huggingface.co/kyledam/wan_lora/resolve/main/iGoon%20-%20Blink_Back_Doggystyle_HIGH.safetensors",
+      "min_bytes": 100000000
+    },
+    {
+      "filename": "iGoon - Blink_Back_Doggystyle_LOW.safetensors",
+      "folder": "loras",
+      "url": "https://huggingface.co/kyledam/wan_lora/resolve/main/iGoon%20-%20Blink_Back_Doggystyle_LOW.safetensors",
+      "min_bytes": 100000000
+    },
+    {
+      "filename": "iGoon%20-%20Blink_Facial_I2V_HIGH.safetensors",
+      "folder": "loras",
+      "url": "https://huggingface.co/kyledam/wan_lora/resolve/main/iGoon%20-%20Blink_Facial_I2V_HIGH.safetensors",
+      "min_bytes": 100000000
+    },
+    {
+      "filename": "iGoon%20-%20Blink_Facial_I2V_LOW.safetensors",
+      "folder": "loras",
+      "url": "https://huggingface.co/kyledam/wan_lora/resolve/main/iGoon%20-%20Blink_Facial_I2V_LOW.safetensors",
+      "min_bytes": 100000000
+    },
+    {
+      "filename": "iGoon%20-%20Blink_Front_Doggystyle_I2V_HIGH.safetensors",
+      "folder": "loras",
+      "url": "https://huggingface.co/kyledam/wan_lora/resolve/main/iGoon%20-%20Blink_Front_Doggystyle_I2V_HIGH.safetensors",
+      "min_bytes": 100000000
+    },
+    {
+      "filename": "iGoon%20-%20Blink_Front_Doggystyle_I2V_LOW.safetensors",
+      "folder": "loras",
+      "url": "https://huggingface.co/kyledam/wan_lora/resolve/main/iGoon%20-%20Blink_Front_Doggystyle_I2V_LOW.safetensors",
+      "min_bytes": 100000000
+    },
+    {
+      "filename": "iGoon%20-%20Blink_Handjob_I2V_HIGH.safetensors",
+      "folder": "loras",
+      "url": "https://huggingface.co/kyledam/wan_lora/resolve/main/iGoon%20-%20Blink_Handjob_I2V_HIGH.safetensors",
+      "min_bytes": 100000000
+    },
+    {
+      "filename": "iGoon%20-%20Blink_Handjob_I2V_LOW.safetensors",
+      "folder": "loras",
+      "url": "https://huggingface.co/kyledam/wan_lora/resolve/main/iGoon%20-%20Blink_Handjob_I2V_LOW.safetensors",
+      "min_bytes": 100000000
+    },
+    {
+      "filename": "iGoon%20-%20Blink_Missionary_I2V_LOW%20v2.safetensors",
+      "folder": "loras",
+      "url": "https://huggingface.co/kyledam/wan_lora/resolve/main/iGoon%20-%20Blink_Missionary_I2V_LOW%20v2.safetensors",
+      "min_bytes": 100000000
+    },
+    {
+      "filename": "iGoon%20-%20Blink_Squatting_Cowgirl_Position_I2V_LOW.safetensors",
+      "folder": "loras",
+      "url": "https://huggingface.co/kyledam/wan_lora/resolve/main/Blink_Squatting_Cowgirl_Position_I2V_LOW.safetensors",
+      "min_bytes": 100000000
+    },
+    {
+      "filename": "iGoon_Blink_Missionary_I2V_HIGH%20v2.safetensors",
+      "folder": "loras",
+      "url": "https://huggingface.co/kyledam/wan_lora/resolve/main/iGoon_Blink_Missionary_I2V_HIGH%20v2.safetensors",
+      "min_bytes": 100000000
+    },
+    {
+      "filename": "sid3l3g_transition_v2.0_H.safetensors",
+      "folder": "loras",
+      "url": "https://huggingface.co/KeyOpening8063587/sid3l3g_transition/resolve/main/sid3l3g_transition_H.safetensors",
+      "min_bytes": 100000000
+    },
+    {
+      "filename": "sid3l3g_transition_v2.0_L.safetensors",
+      "folder": "loras",
+      "url": "https://huggingface.co/KeyOpening8063587/sid3l3g_transition/resolve/main/sid3l3g_transition_L.safetensors",
+      "min_bytes": 100000000
+    },
+    {
+      "filename": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "folder": "text_encoders",
+      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "min_bytes": 5000000000
+    },
+    {
+      "filename": "wan22EnhancedNSFWSVICamera_nsfwFASTMOVEV2FP8H.safetensors",
+      "folder": "diffusion_models",
+      "url": "https://civitai.com/api/download/models/2477539",
+      "min_bytes": 10000000000
+    },
+    {
+      "filename": "wan22EnhancedNSFWSVICamera_nsfwFASTMOVEV2FP8L.safetensors",
+      "folder": "diffusion_models",
+      "url": "https://civitai.com/api/download/models/2477548",
+      "min_bytes": 10000000000
+    },
+    {
+      "filename": "wan_2.1_vae.safetensors",
+      "folder": "vae",
+      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/main/split_files/vae/wan_2.1_vae.safetensors",
+      "min_bytes": 200000000
+    }
+  ]
+}
