@@ -1,6 +1,6 @@
 {
-  "last_node_id": 218,
-  "last_link_id": 84,
+  "last_node_id": 219,
+  "last_link_id": 85,
   "nodes": [
     {
       "id": 6,
@@ -440,7 +440,7 @@
         180
       ],
       "flags": {},
-      "order": 51,
+      "order": 52,
       "mode": 0,
       "inputs": [
         {
@@ -459,7 +459,7 @@
         {
           "name": "audio",
           "type": "AUDIO",
-          "link": 54
+          "link": 85
         }
       ],
       "outputs": [],
@@ -2421,6 +2421,45 @@
           "slot_index": 0
         }
       ]
+    },
+    {
+      "id": 219,
+      "type": "ComfySwitchNode",
+      "title": "元動画の音声を残す（音声なしはオフ）",
+      "pos": [
+        -1100,
+        1190
+      ],
+      "size": [
+        370,
+        110
+      ],
+      "flags": {},
+      "order": 51,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_true",
+          "type": "AUDIO",
+          "link": 54
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "AUDIO",
+          "links": [
+            85
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ]
     }
   ],
   "links": [
@@ -2828,8 +2867,8 @@
       54,
       204,
       2,
-      99,
-      2,
+      219,
+      0,
       "AUDIO"
     ],
     [
@@ -3071,6 +3110,14 @@
       99,
       0,
       "IMAGE"
+    ],
+    [
+      85,
+      219,
+      0,
+      99,
+      2,
+      "AUDIO"
     ]
   ],
   "groups": [],
