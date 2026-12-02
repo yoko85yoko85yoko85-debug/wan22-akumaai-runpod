@@ -1,6 +1,6 @@
 {
-  "last_node_id": 204,
-  "last_link_id": 49,
+  "last_node_id": 206,
+  "last_link_id": 54,
   "nodes": [
     {
       "id": 6,
@@ -14,7 +14,7 @@
         180
       ],
       "flags": {},
-      "order": 4,
+      "order": 7,
       "mode": 0,
       "inputs": [
         {
@@ -52,7 +52,7 @@
         180
       ],
       "flags": {},
-      "order": 5,
+      "order": 8,
       "mode": 0,
       "inputs": [
         {
@@ -90,7 +90,7 @@
         180
       ],
       "flags": {},
-      "order": 6,
+      "order": 9,
       "mode": 0,
       "inputs": [
         {
@@ -131,7 +131,7 @@
         180
       ],
       "flags": {},
-      "order": 7,
+      "order": 10,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -164,7 +164,7 @@
         180
       ],
       "flags": {},
-      "order": 8,
+      "order": 11,
       "mode": 0,
       "inputs": [
         {
@@ -202,7 +202,7 @@
         180
       ],
       "flags": {},
-      "order": 9,
+      "order": 12,
       "mode": 0,
       "inputs": [
         {
@@ -240,7 +240,7 @@
         180
       ],
       "flags": {},
-      "order": 10,
+      "order": 13,
       "mode": 0,
       "inputs": [
         {
@@ -302,7 +302,7 @@
         180
       ],
       "flags": {},
-      "order": 11,
+      "order": 14,
       "mode": 0,
       "inputs": [
         {
@@ -364,7 +364,7 @@
         180
       ],
       "flags": {},
-      "order": 12,
+      "order": 15,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -397,7 +397,7 @@
         180
       ],
       "flags": {},
-      "order": 13,
+      "order": 16,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -432,13 +432,13 @@
         180
       ],
       "flags": {},
-      "order": 14,
+      "order": 42,
       "mode": 0,
       "inputs": [
         {
           "name": "images",
           "type": "IMAGE",
-          "link": 15
+          "link": 53
         },
         {
           "name": "frame_rate",
@@ -447,6 +447,11 @@
             "name": "frame_rate"
           },
           "link": 48
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 54
         }
       ],
       "outputs": [],
@@ -456,7 +461,7 @@
       "widgets_values": {
         "frame_rate": 24.0,
         "loop_count": 0,
-        "filename_prefix": "video/akumaai_extend",
+        "filename_prefix": "video/akumaai_extended",
         "format": "video/h264-mp4",
         "pingpong": false,
         "save_output": true,
@@ -464,7 +469,8 @@
         "crf": 14,
         "save_metadata": true,
         "trim_to_audio": false
-      }
+      },
+      "title": "元動画と続きを1本のMP4に保存"
     },
     {
       "id": 103,
@@ -478,7 +484,7 @@
         180
       ],
       "flags": {},
-      "order": 15,
+      "order": 18,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -511,7 +517,7 @@
         122
       ],
       "flags": {},
-      "order": 16,
+      "order": 19,
       "mode": 0,
       "inputs": [
         {
@@ -558,7 +564,7 @@
         180
       ],
       "flags": {},
-      "order": 17,
+      "order": 20,
       "mode": 0,
       "inputs": [
         {
@@ -655,7 +661,7 @@
         180
       ],
       "flags": {},
-      "order": 18,
+      "order": 21,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -687,7 +693,7 @@
         180
       ],
       "flags": {},
-      "order": 19,
+      "order": 22,
       "mode": 0,
       "inputs": [
         {
@@ -730,7 +736,7 @@
         180
       ],
       "flags": {},
-      "order": 20,
+      "order": 23,
       "mode": 0,
       "inputs": [
         {
@@ -769,7 +775,7 @@
         180
       ],
       "flags": {},
-      "order": 21,
+      "order": 24,
       "mode": 0,
       "inputs": [
         {
@@ -808,7 +814,7 @@
         180
       ],
       "flags": {},
-      "order": 22,
+      "order": 25,
       "mode": 0,
       "inputs": [
         {
@@ -847,7 +853,7 @@
         180
       ],
       "flags": {},
-      "order": 23,
+      "order": 26,
       "mode": 0,
       "inputs": [
         {
@@ -886,7 +892,7 @@
         180
       ],
       "flags": {},
-      "order": 24,
+      "order": 27,
       "mode": 0,
       "inputs": [
         {
@@ -925,7 +931,7 @@
         180
       ],
       "flags": {},
-      "order": 25,
+      "order": 28,
       "mode": 0,
       "inputs": [
         {
@@ -964,7 +970,7 @@
         180
       ],
       "flags": {},
-      "order": 26,
+      "order": 29,
       "mode": 0,
       "inputs": [
         {
@@ -1003,7 +1009,7 @@
         180
       ],
       "flags": {},
-      "order": 27,
+      "order": 30,
       "mode": 0,
       "inputs": [
         {
@@ -1042,7 +1048,7 @@
         180
       ],
       "flags": {},
-      "order": 28,
+      "order": 31,
       "mode": 0,
       "inputs": [
         {
@@ -1081,7 +1087,7 @@
         180
       ],
       "flags": {},
-      "order": 29,
+      "order": 32,
       "mode": 0,
       "inputs": [
         {
@@ -1120,7 +1126,7 @@
         180
       ],
       "flags": {},
-      "order": 30,
+      "order": 33,
       "mode": 0,
       "inputs": [
         {
@@ -1159,7 +1165,7 @@
         180
       ],
       "flags": {},
-      "order": 31,
+      "order": 34,
       "mode": 0,
       "inputs": [
         {
@@ -1198,7 +1204,7 @@
         180
       ],
       "flags": {},
-      "order": 32,
+      "order": 35,
       "mode": 0,
       "inputs": [
         {
@@ -1237,7 +1243,7 @@
         180
       ],
       "flags": {},
-      "order": 33,
+      "order": 36,
       "mode": 0,
       "inputs": [
         {
@@ -1276,7 +1282,7 @@
         180
       ],
       "flags": {},
-      "order": 34,
+      "order": 37,
       "mode": 0,
       "inputs": [
         {
@@ -1315,7 +1321,7 @@
         180
       ],
       "flags": {},
-      "order": 35,
+      "order": 38,
       "mode": 0,
       "inputs": [
         {
@@ -1354,7 +1360,7 @@
         180
       ],
       "flags": {},
-      "order": 104,
+      "order": 107,
       "mode": 0,
       "inputs": [
         {
@@ -1396,7 +1402,7 @@
         120
       ],
       "flags": {},
-      "order": 105,
+      "order": 108,
       "mode": 0,
       "inputs": [
         {
@@ -1446,7 +1452,7 @@
         460
       ],
       "flags": {},
-      "order": 106,
+      "order": 109,
       "mode": 0,
       "inputs": [],
       "outputs": [],
@@ -1472,7 +1478,7 @@
         90
       ],
       "flags": {},
-      "order": 1,
+      "order": 4,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -1512,7 +1518,7 @@
       "flags": {
         "collapsed": false
       },
-      "order": 3,
+      "order": 6,
       "mode": 0,
       "inputs": [
         {
@@ -1578,7 +1584,7 @@
         90
       ],
       "flags": {},
-      "order": 2,
+      "order": 1,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -1588,7 +1594,8 @@
           "type": "FLOAT",
           "links": [
             47,
-            48
+            48,
+            50
           ]
         }
       ],
@@ -1618,15 +1625,25 @@
         330
       ],
       "flags": {},
-      "order": 0,
+      "order": 2,
       "mode": 0,
-      "inputs": [],
+      "inputs": [
+        {
+          "name": "force_rate",
+          "type": "FLOAT",
+          "link": 50,
+          "widget": {
+            "name": "force_rate"
+          }
+        }
+      ],
       "outputs": [
         {
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            49
+            49,
+            51
           ],
           "slot_index": 0
         },
@@ -1639,7 +1656,9 @@
         {
           "name": "audio",
           "type": "AUDIO",
-          "links": null,
+          "links": [
+            54
+          ],
           "slot_index": 2
         },
         {
@@ -1662,6 +1681,99 @@
         "select_every_nth": 1,
         "format": "None"
       }
+    },
+    {
+      "id": 205,
+      "type": "VHS_SelectImages",
+      "title": "続きの先頭1コマを除く",
+      "pos": [
+        1540,
+        0
+      ],
+      "size": [
+        330,
+        130
+      ],
+      "flags": {},
+      "order": 40,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            52
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VHS_SelectImages"
+      },
+      "widgets_values": [
+        "1:",
+        true,
+        true
+      ]
+    },
+    {
+      "id": 206,
+      "type": "VHS_MergeImages",
+      "title": "元動画 → 続き",
+      "pos": [
+        1540,
+        250
+      ],
+      "size": [
+        330,
+        130
+      ],
+      "flags": {},
+      "order": 41,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images_A",
+          "type": "IMAGE",
+          "link": 51
+        },
+        {
+          "name": "images_B",
+          "type": "IMAGE",
+          "link": 52
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            53
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "count",
+          "type": "INT",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VHS_MergeImages"
+      },
+      "widgets_values": [
+        "match B",
+        "bicubic",
+        "disabled"
+      ]
     }
   ],
   "links": [
@@ -1781,7 +1893,7 @@
       15,
       8,
       0,
-      99,
+      205,
       0,
       "IMAGE"
     ],
@@ -2040,6 +2152,46 @@
       106,
       0,
       "IMAGE"
+    ],
+    [
+      50,
+      203,
+      0,
+      204,
+      0,
+      "FLOAT"
+    ],
+    [
+      51,
+      204,
+      0,
+      206,
+      0,
+      "IMAGE"
+    ],
+    [
+      52,
+      205,
+      0,
+      206,
+      1,
+      "IMAGE"
+    ],
+    [
+      53,
+      206,
+      0,
+      99,
+      0,
+      "IMAGE"
+    ],
+    [
+      54,
+      204,
+      2,
+      99,
+      2,
+      "AUDIO"
     ]
   ],
   "groups": [],
@@ -2051,7 +2203,8 @@
         20,
         20
       ]
-    }
+    },
+    "VHS_KeepIntermediate": false
   },
   "version": 0.4
 }
